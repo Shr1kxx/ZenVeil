@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZenVeil — генератор ключей</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" /><span>ZenVeil</span></a>
+    <nav><a href="index.html">На сайт</a></nav>
+  </header>
+
+  <section class="key-section">
+    <div class="key-card">
+      <div class="kicker">Admin</div>
+      <h2>Генератор ключей</h2>
+      <p>Токен не сохраняется в браузере. Ключ показывается один раз.</p>
+
+      <label>Админ-токен</label>
+      <input id="token" type="password" autocomplete="off" />
+
+      <label>Дней</label>
+      <input id="days" type="number" value="30" min="1" />
+
+      <label>Заметка</label>
+      <input id="note" placeholder="кому выдан" autocomplete="off" />
+
+      <div class="row-buttons">
+        <button id="generate" class="btn primary">Сгенерировать</button>
+      </div>
+
+      <pre id="out">Ключ появится здесь.</pre>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script type="module">
+    const API = window.ZENVEIL_API || '';
+    const out = document.querySelector('#out');
+
+    document.querySelector('#generate').onclick = async () => {
+      try {
+        const res = await fetch(API + '/api/admin/generate', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-admin-token': document.querySelector('#token').value,
+          },
+          body: JSON.stringify({
+            days: Number(document.querySelector('#days').value),
+            note: document.querySelector('#note').value,
+          }),
+        });
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch { data = text; }
+        if (!res.ok) throw new Error(data?.error || data || res.status);
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        out.textContent = 'Ошибка: ' + e.message;
+      }
+    };
+  </script>
+</body>
+</html>
