@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZenVeil — лучшее игровое решение</title>
+  <meta name="description" content="ZenVeil Client — точность, контроль и красивый HUD. Доступ по ключам, без оплат на сайте." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#hero">
+      <img src="assets/icon.png" alt="ZenVeil" />
+      <span>ZenVeil</span>
+    </a>
+    <nav>
+      <a href="#features">Возможности</a>
+      <a href="#visual">Визуалы</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#key">Ввести ключ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">CLIENT · 1.21.11</div>
+        <h1>Создан для <span class="accent">точности</span><br />настроен на контроль</h1>
+        <p>Украсьте игру красивыми визуалами, получая настоящее преимущество. Один интерфейс — сотни возможностей.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="assets/ZenVeil-1.21.11-Main.jar" download>Скачать мод</a>
+          <a class="btn ghost" href="#key">Активировать ключ</a>
+        </div>
+        <div class="facts">
+          <span><b>Windows</b> 10–11 x64</span>
+          <span><b>Minecraft</b> 1.21.11</span>
+          <span><b>Доступ</b> по ключу</span>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-top">
+          <img src="assets/icon.png" alt="" />
+          <span class="panel-brand">zenveil</span>
+          <span class="panel-ping">1.21.11</span>
+        </div>
+        <div class="panel-body">
+          <div class="mock-row"><span>Cattack Aura</span><kbd>ON</kbd></div>
+          <div class="mock-row"><span>ESP</span><kbd>ON</kbd></div>
+          <div class="mock-row"><span>Hotbar Visualizer</span><kbd>ON</kbd></div>
+          <div class="mock-divider"></div>
+          <div class="mock-bar"><i></i></div>
+          <div class="mock-cards">
+            <div><small>FPS</small><strong>240</strong></div>
+            <div><small>PING</small><strong>12</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <div class="kicker">Возможности</div>
+        <h2>Потрясающие визуалы и функционал</h2>
+        <p>Каждый эффект и движение — часть общей картины. Движок рендера работает поверх игрового.</p>
+      </div>
+      <div class="cards">
+        <article><span class="card-icon">⚔</span><h3>PVP</h3><p>Attack Aura, Aim Bot, Auto Potion и прочее.</p></article>
+        <article><span class="card-icon">👁</span><h3>Visuals</h3><p>ESP, Prediction, Swing Animations.</p></article>
+        <article><span class="card-icon">⚡</span><h3>Performance</h3><p>Плавность там, где раньше были лаги.</p></article>
+        <article><span class="card-icon">🧩</span><h3>Functions</h3><p>Сотни функций в одном интерфейсе.</p></article>
+      </div>
+    </section>
+
+    <section class="section split" id="visual">
+      <div class="visual-box">
+        <img src="assets/icon.png" alt="ZenVeil icon" />
+      </div>
+      <div class="section-head left">
+        <div class="kicker">Визуалы</div>
+        <h2>Красивый HUD</h2>
+        <p>Твой стиль, твои цвета. Панель в тёплом оранжевом, иконка ZenVeil в ватермарке и в меню.</p>
+        <ul class="checks">
+          <li>Тёплая оранжевая тема</li>
+          <li>Ватермарк с твоей иконкой</li>
+          <li>Чистый интерфейс без лишнего</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section key-section" id="key">
+      <div class="key-card">
+        <div class="kicker">Доступ</div>
+        <h2>Активация ключа</h2>
+        <p>Никаких оплат на сайте. Админ выдаёт ключ, вы вводите его вместе с UUID Minecraft.</p>
+
+        <label>Ключ</label>
+        <input id="key" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" />
+
+        <label>UUID Minecraft</label>
+        <input id="uuid" placeholder="с дефисами или без" autocomplete="off" />
+
+        <div class="row-buttons">
+          <button id="activate" class="btn primary">Активировать</button>
+          <button id="check" class="btn ghost">Проверить</button>
+        </div>
+
+        <pre id="out">Здесь появится ответ сервера.</pre>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <div class="kicker">FAQ</div>
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Как получить ключ?</summary><p>Ключ выдаёт администратор. На этом сайте нет оплаты и магазина.</p></details>
+        <details><summary>Куда вводить ключ?</summary><p>В блоке «Активация ключа» выше. Нужно указать ключ и UUID Minecraft.</p></details>
+        <details><summary>Где в моде ключ?</summary><p>После активации укажите ключ в конфиге мода. Мод отправляет key + UUID на API проверки.</p></details>
+        <details><summary>Можно ли использовать один ключ дважды?</summary><p>Нет. Ключ привязывается к одному UUID и работает до конца срока.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="assets/icon.png" alt="" />
+    <span>ZenVeil Client · доступ по ключам</span>
+    <a href="admin.html">Админ-панель</a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
